@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+}
+
+/* Background */
+.background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('1.jpg') center/cover no-repeat;
+    filter: blur(7px) brightness(0.35);
+    z-index: -2;
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: -1;
+}
+
+/* Start screen */
+.startScreen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    background: rgba(0,0,0,0.9);
+    cursor: pointer;
+}
+
+/* Container */
+.container {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 20px;
+}
+
+/* Premium Glass Card */
+.box {
+    background: rgba(20,20,20,0.6);
+    backdrop-filter: blur(20px);
+    padding: 30px;
+    border-radius: 25px;
+    max-width: 850px;
+    text-align: center;
+
+    border: 1px solid rgba(255,105,180,0.3);
+
+    box-shadow: 0 0 25px rgba(255,105,180,0.15),
+                0 0 60px rgba(255,20,147,0.1);
+
+    animation: fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Heading */
+.heading {
+    font-family: 'Nunito', sans-serif;
+    font-size: 34px;
+    color: #ff4d88;
+    text-shadow: 0 0 12px #ff4d88,
+                 0 0 25px rgba(255,77,136,0.5);
+    margin-bottom: 10px;
+}
+
+/* Intro */
+.intro {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+/* Countdown */
+.countdown {
+    font-size: 55px;
+    margin: 10px 0;
+    color: #ff80aa;
+}
+
+/* Message */
+.message {
+    display: none;
+    font-size: 18px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+/* Glow ending */
+.glow {
+    display: none;
+    margin-top: 20px;
+    font-size: 24px;
+    color: #ff80aa;
+    text-shadow: 0 0 10px #ff4d88,
+                 0 0 20px #ff1a75;
+    animation: heartbeat 1.5s infinite;
+}
+
+/* Heartbeat */
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    20% { transform: scale(1.15); }
+    40% { transform: scale(1); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -10px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="overlay"></div>
+
+<div class="startScreen" id="startScreen">
+    Tap to start ❤️
+</div>
+
+<div class="container" id="container">
+    <div class="box">
+        <div class="heading">My cuite ❤️</div>
+        <div class="intro" id="intro">Good Morning Babe 💖</div>
+        <div class="countdown" id="countdown"></div>
+        <div class="message" id="message"></div>
+        <div class="glow" id="glow">I love you more cuitee 🧿❤️</div>
+    </div>
+</div>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const startScreen = document.getElementById("startScreen");
+const container = document.getElementById("container");
+const intro = document.getElementById("intro");
+const countdownEl = document.getElementById("countdown");
+const messageEl = document.getElementById("message");
+const glowEl = document.getElementById("glow");
+const music = document.getElementById("music");
+
+const text = `Five months today and honestly the world just feels brighter with you in it.🧿
+It’s been an incredible journey and I find myself loving you a little more with each passing day.🤧😗
+
+Looking through the photos makes me smile so much. Each one is a memory, a moment we shared, and a reminder of how lucky I am to have you.😗🧿🧿🧿🧿
+
+You make my life so complete.♾️
+
+While the thought of a future together fills me with excitement, I also value and respect your own thoughts and timeline so much.
+All that matters to me is that you’re happy and I want you to feel incredibly loved and completely free to figure things out at your own pace.🤧
+
+I’m not going anywhere. I love you just as you are.😗🤧
+
+I hope you wake up to a wonderful day. Know that I’m thinking of you today and always ❤️😘
+
+Love you always cuitee 😘🤧🧿
+Happy five months of togetherness love  ❤️`;
+
+startScreen.onclick = () => {
+    startScreen.style.display = "none";
+    container.style.display = "flex";
+
+    music.play().catch(()=>{});
+    setTimeout(startCountdown, 2000);
+};
+
+/* Countdown */
+function startCountdown() {
+    let count = 5;
+    countdownEl.textContent = count;
+
+    let timer = setInterval(() => {
+        count--;
+        countdownEl.textContent = count;
+
+        if (count === 0) {
+            clearInterval(timer);
+            countdownEl.style.display = "none";
+            intro.style.display = "none";
+            messageEl.style.display = "block";
+            typeText();
+        }
+    }, 1000);
+}
+
+/* Smooth natural typing */
+let i = 0;
+function typeText() {
+    if (i < text.length) {
+        messageEl.innerHTML += text.charAt(i);
+        i++;
+
+        let speed = Math.random() * 40 + 40;
+        setTimeout(typeText, speed);
+    } else {
+        setTimeout(() => {
+            glowEl.style.display = "block";
+            startVibration();
+        }, 800);
+    }
+}
+
+/* Vibration heartbeat */
+function startVibration() {
+    if (navigator.vibrate) {
+        setInterval(() => {
+            navigator.vibrate([120, 80, 120]);
+        }, 2000);
+    }
+}
+
+/* Floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
